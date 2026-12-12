@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Old database export with personal data, kept on this computer only
+/Kine_moe_database
