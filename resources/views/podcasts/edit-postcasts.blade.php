@@ -1,26 +1,13 @@
 @extends('layouts.dashboard-layout')
 
-@section('title', 'Manage Content')
+@section('title', 'Edit podcast')
 
 @section('content')
+@if ($errors->any())
+    <div class="alert alert-info" role="alert">Some fields still need an answer: {{ implode(' ', $errors->all()) }}</div>
+@endif
 
-
-
-<div class="container-fluid px-4">
-    <div class="row">
-        <div class="text-end">
-            <a href="{{ route('movies.view-movies') }}" class="btn btn-primary my-3">Manage Movies</a>
-            <a href="{{ route('series.view-series') }}" class="btn btn-primary my-3">Manage Series</a>
-            <a href="{{ route('podcasts.view-podcasts') }}" class="btn btn-primary my-3">Manage Podcasts</a>
-        </div>
-
-
-
-
-        <!-- Podcasts -->
-        <div id="podcast-fields">
-            <h3>Add new Podcast</h3>
-            <form action="{{ route('podcasts.update-podcasts', ['id'=> $podcast->id]) }}" method="post">
+<form class="form-container" style="max-width: none" action="{{ route('podcasts.update-podcasts', ['id'=> $podcast->id]) }}" method="post">
                 @csrf <!-- Corrected CSRF token -->
                 <div class="row">
 
@@ -232,19 +219,10 @@
 
                 <div class="mb-3">
                     <label for="description">Description</label>
-                    <textarea class="form-control" placeholder="Leave a comment here" id="description" name="description"> {{ old('description', $podcast->description) }} </textarea>
+                    <textarea class="form-control" id="description" name="description"> {{ old('description', $podcast->description) }} </textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+                    <a href="{{ route('podcasts.view-podcasts') }}" class="btn btn-secondary">Cancel</a>
 
             </form>
-            <!-- Add more podcast-specific fields here -->
-        </div>
-
-
-
-    </div>
-</div>
-
-
-
 @endsection

@@ -1,13 +1,12 @@
 @extends('layouts.dashboard-layout')
 
-@section('title', 'User Profile')
+@section('title', 'Your profile')
 
 @section('content')
 
 
 
-<div class="container">
-
+<div>
     <div class="form-container">
         <div class="alert alert-success alert-dismissible fade show" style="display: none;" id="message">
 
@@ -16,23 +15,23 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label for="edit-user-username" class="form-label">Username:</label>
+                        <label for="edit-user-username" class="form-label">Username</label>
                         <input type="text" class="form-control" id="edit-user-username" value="{{ $user->username }}" name="username">
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-first-name" class="form-label">First Name:</label>
+                        <label for="edit-user-first-name" class="form-label">First Name</label>
                         <input type="text" class="form-control" id="edit-user-first-name" value="{{ $user->first_name }}" name="first_name">
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-last-name" class="form-label">Last Name:</label>
+                        <label for="edit-user-last-name" class="form-label">Last Name</label>
                         <input type="text" class="form-control" id="edit-user-last-name" value="{{ $user->last_name }}" name="last_name">
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-age" class="form-label">Age:</label>
+                        <label for="edit-user-age" class="form-label">Age</label>
                         <input type="text" class="form-control" id="edit-user-age" value="{{ $user->age }}" name="age">
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-gender" class="form-label">Gender:</label>
+                        <label for="edit-user-gender" class="form-label">Gender</label>
                         <select class="form-select" id="edit-user-gender" name="gender">
                             <!-- Options for gender can be dynamically populated here -->
                         </select>
@@ -40,11 +39,11 @@
                 </div>
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label for="edit-user-email" class="form-label">Email:</label>
+                        <label for="edit-user-email" class="form-label">Email</label>
                         <input type="email" class="form-control" id="edit-user-email" value="{{ $user->email }}" name="email">
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-interests" class="form-label">Interests:</label>
+                        <label for="edit-user-interests" class="form-label">Interests</label>
                         <div class="dropdown">
                             <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                 Select Interests
@@ -55,7 +54,7 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-cultures" class="form-label">Cultures:</label>
+                        <label for="edit-user-cultures" class="form-label">Cultures</label>
                         <div class="dropdown">
                             <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                 Select Cultures
@@ -67,7 +66,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="edit-user-categories" class="form-label">Recommendations:</label>
+                        <label for="edit-user-categories" class="form-label">Recommendations</label>
                         <div class="dropdown">
                             <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                 Select Recommendations
@@ -78,14 +77,14 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="edit-user-privacy" class="form-label">Privacy:</label>
+                        <label for="edit-user-privacy" class="form-label">Privacy</label>
                         <select class="form-select" id="edit-user-privacy" name="privacy">
                             <!-- Options for privacy settings can be dynamically populated here -->
                         </select>
                     </div>
                 </div>
             </div>
-            <button type="submit" class="btn btn-dark">Update</button>
+            <button type="submit" class="btn btn-primary">Save</button>
         </form>
     </div>
 </div>

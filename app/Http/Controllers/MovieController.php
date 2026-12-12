@@ -252,7 +252,8 @@ class MovieController extends Controller
 
         $filteredWorkers = $filteredWorkers->pluck('id')->toArray();
 
-        $filteredWorkers = [];
+        // Every job is there, also when nobody has it for this title.
+        $filteredWorkers = array_fill_keys([21, 22, 23, 24, 25, 26, 27, 33, 34, 35], []);
 
         foreach ($workers as  $worker) {
 
@@ -278,8 +279,6 @@ class MovieController extends Controller
                 case 26:
                     $filteredWorkers['26'][] = $worker->id;
                     break;
-                default:
-                    echo "test";
             }
         }
         // if ($worker->pivot->profession_id === 22) {

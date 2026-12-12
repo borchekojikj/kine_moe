@@ -13,6 +13,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PodcastController;
 use App\Http\Controllers\ProfessionController;
 use App\Http\Controllers\SeriesController;
+use App\Http\Controllers\TitleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WorkerController;
 use App\Models\Badge;
@@ -133,19 +134,6 @@ Route::post('/award-points}', [UserController::class, 'awardPoints'])->name('awa
 
 
 
-Route::post('/create-discussion', [DiscussionController::class, 'store'])->name('store-discussion');
-Route::post('/show-discussion', [DiscussionController::class, 'show'])->name('show-discussion');
-Route::get('/like-discussion/{id}', [DiscussionController::class, 'discussionLike'])->name('like-discussion');
-Route::get('/dislike-discussion/{id}', [DiscussionController::class, 'discussionDislike'])->name('dislike-discussion');
-Route::get('/remove-reaction-discussion/{id}', [DiscussionController::class, 'removeReaction'])->name('remove-reaction-discussion');
-
-
-Route::post('/create-comment', [CommentController::class, 'store'])->name('store-comment');
-Route::post('/delete-comment/{id}', [CommentController::class, 'destroy'])->name('delete-comment');
-Route::post('/report-comment', [CommentController::class, 'reportComment'])->name('report-comment');
-
-
-
 Route::post('/get-badges', [BadgeController::class, 'getAllBadges'])->name('get-badges');
 Route::post('/add-badge', [BadgeController::class, 'addBadge'])->name('add-badge');
 Route::delete('/delete-badge/{id}', [BadgeController::class, 'deleteBadge'])->name('remove-badge');
@@ -157,4 +145,19 @@ Route::post('/page-settings-update', [PageController::class, 'update'])->name('u
 
 Route::get('/test', function () {
     return view('test');
+});
+
+// Members: titles, ratings, discussions and comments
+Route::redirect('/', '/home');
+Route::middleware('auth')->group(function () {
+    Route::get('/titles/{id}', [TitleController::class, 'show'])->name('titles.show');
+    Route::post('/titles/{id}/rating', [TitleController::class, 'rate'])->name('titles.rate');
+    Route::delete('/titles/{id}/rating', [TitleController::class, 'unrate'])->name('titles.unrate');
+
+    Route::post('/create-discussion', [DiscussionController::class, 'store'])->name('store-discussion');
+    Route::post('/show-discussion', [DiscussionController::class, 'show'])->name('show-discussion');
+    Route::post('/discussions/{id}/reaction', [DiscussionController::class, 'react'])->name('react-discussion');
+    Route::post('/create-comment', [CommentController::class, 'store'])->name('store-comment');
+    Route::post('/delete-comment/{id}', [CommentController::class, 'destroy'])->name('delete-comment');
+    Route::post('/report-comment', [CommentController::class, 'reportComment'])->name('report-comment');
 });

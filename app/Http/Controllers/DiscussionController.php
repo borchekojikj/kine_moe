@@ -5,12 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Activity;
 use App\Models\Comment;
 use App\Models\Discussion;
-use App\Models\Engagement;
 use Carbon\Carbon;
-use GuzzleHttp\RetryMiddleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Ui\Presets\React;
 
 class DiscussionController extends Controller
 {
@@ -19,88 +16,60 @@ class DiscussionController extends Controller
         return view('discussion.view-discussions');
     }
 
+    /**
+     * The comments of a discussion, for the dialog.
+     */
     public function show(Request $request)
     {
-
-        $discussionId = $request->discussion_id;
-
-        // Fetch comments for the given discussion ID with associated users
-        $comments = Comment::where('discussion_id', $discussionId)
-            ->with('user') // Assuming 'user' is the relation in your Comment model
-            ->get();
+        $discussion = Discussion::findOrFail($request->discussion_id);
 
         return response()->json([
             'success' => true,
-            'data' =>    $comments,
+            'data' => Comment::forDialog($discussion->id),
         ]);
     }
+
     public function store(Request $request)
     {
-        $userId = Auth::user()->id;
-        $data = [
-            'title' => $request->title,
-            'content_id' => $request->content_id,
-            'user_id' => $userId,
-            'description' => $request->description,
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-        ];
+        $data = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string|max:5000',
+            'content_id' => 'required|integer|exists:contents,id',
+        ], [], ['content_id' => 'movie, series or podcast']);
 
+        $now = Carbon::now();
+        $stamps = ['user_id' => Auth::id(), 'created_at' => $now, 'updated_at' => $now];
 
-        $dataActiviy = [
-            'user_id' => $userId,
-            'action' => 'Created Discussion',
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-        ];
-        Activity::create($dataActiviy);
-        Discussion::create($data);
+        Discussion::create($data + $stamps);
+        Activity::create(['action' => 'Created Discussion'] + $stamps);
 
-        return response()->json([
-            'success' => true,
-
-        ]);
-    }
-
-    public function discussionLike(string $id)
-    {
-        $data = [
-            'discussion_id' => $id,
-            'user_id' =>  Auth::user()->id,
-            'user_reaction' => true,
-            'created_at' => Carbon::now()
-        ];
-
-        Engagement::create($data);
-        return back();
-    }
-
-
-    public function discussionDislike(string $id)
-    {
-        $data = [
-            'discussion_id' => $id,
-            'user_id' =>  Auth::user()->id,
-            'user_reaction' => false,
-            'created_at' => Carbon::now()
-        ];
-
-        Engagement::create($data);
-        return back();
-    }
-
-    public function removeReaction(string $id)
-    {
-        // Retrieve the engagement for the authenticated user and the given discussion ID
-        $engagement = Engagement::where('discussion_id', $id)
-            ->where('user_id', Auth::id())
-            ->first();
-
-        // Check if the engagement exists
-        if ($engagement) {
-            $engagement->delete();
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true]);
         }
 
-        return back();
+        return redirect()->to(route('titles.show', ['id' => $data['content_id']]) . '#discussions')
+            ->with('status', 'Your discussion was started.');
+    }
+
+    /**
+     * Like or dislike. The same choice again takes it back, the other one replaces it.
+     */
+    public function react(Request $request, string $id)
+    {
+        $data = $request->validate(['reaction' => 'required|in:like,dislike']);
+        $discussion = Discussion::findOrFail($id);
+        $before = $discussion->reactions(Auth::id())['mine'];
+
+        $discussion->engagements()->where('user_id', Auth::id())->delete();
+        if ($before !== $data['reaction']) {
+            $discussion->engagements()->create(['user_id' => Auth::id(), 'user_reaction' => $data['reaction'] === 'like']);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json($discussion->load('engagements')->reactions(Auth::id()));
+        }
+
+        // Without JavaScript: back to the same tab.
+        return redirect()->to(url()->previous() . '#discussions');
     }
 }

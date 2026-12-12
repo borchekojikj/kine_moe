@@ -1,0 +1,46 @@
+// Kine Moe. Ink and cool greys carry the interface. Red belongs to the play
+// button in the logo, and to actions that remove something.
+$ink: #141518;
+$ink-soft: #24262b;
+$red: #d11f2b;
+$muted: #5a606b;
+$line: #d9dde3;
+$ground: #edeff2;
+
+$primary: $ink;
+$danger: $red;
+$body-bg: $ground;
+$body-color: $ink;
+$border-color: $line;
+$link-color: $ink;
+$link-hover-color: $red;
+
+$font-family-sans-serif: 'Sofia Sans', 'Segoe UI', Arial, sans-serif;
+$display: 'Sofia Sans Extra Condensed', 'Arial Narrow', Impact, sans-serif;
+$headings-font-family: $display;
+$headings-font-weight: 800;
+$headings-line-height: 1;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.5;
+
+$border-radius: 10px;
+$border-radius-sm: 8px;
+$border-radius-lg: 16px;
+
+$input-btn-padding-y: .6rem;
+$input-btn-padding-x: .95rem;
+$input-bg: #fff;
+$form-check-input-bg: #fff;
+$input-border-color: #868d99;
+$input-focus-border-color: $ink;
+$input-focus-box-shadow: 0 0 0 3px rgba($ink, .16);
+$form-check-input-checked-bg-color: $ink;
+$form-check-input-checked-border-color: $ink;
+$form-label-font-weight: 600;
+$modal-content-bg: #fff;
+$modal-content-border-width: 0;
+$dropdown-bg: #fff;
+$modal-content-border-radius: 20px;
+$modal-backdrop-opacity: .6;
+$dropdown-border-color: $line;
+$dropdown-link-active-bg: $ink;

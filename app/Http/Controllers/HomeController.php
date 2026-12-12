@@ -12,6 +12,7 @@ use App\Models\Interest;
 use App\Models\Privacy;
 use App\Models\Report;
 use App\Models\User;
+use App\Support\Community;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Action;
@@ -31,18 +32,14 @@ class HomeController extends Controller
         $this->middleware('auth');
     }
 
+    /**
+     * What members see, inside the admin panel.
+     */
     public function dashboardHome()
     {
-        $contents = Content::all();
-        $engagements = Engagement::all();
-        $data = DB::table('site_settings')->get()->first();
-        $discussions = Discussion::all();
-
-
-
-
-        return view('dashboard-home', compact('contents', 'discussions', 'engagements', 'data'));
+        return view('dashboard-home', $this->cinema());
     }
+
     /**
      * Show the application dashboard.
      *
@@ -50,10 +47,20 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $discussions = Discussion::all();
-        $contents = Content::all();
+        return view('home', $this->cinema());
+    }
 
-        return view('home', compact('contents', 'discussions'));
+    /**
+     * @return array<string, mixed>
+     */
+    private function cinema(): array
+    {
+        return [
+            'data' => DB::table('site_settings')->first(),
+            'contents' => Content::withRating()->with('get_content_type')->get(),
+            'discussions' => Discussion::with(['user', 'content.get_content_type', 'engagements'])->withCount('comments')->latest()->latest('id')->get(),
+            'community' => Community::overview(),
+        ];
     }
 
     public function show(string $id)

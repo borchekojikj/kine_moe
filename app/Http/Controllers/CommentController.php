@@ -9,72 +9,55 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Laravel\Ui\Presets\React;
 
 class CommentController extends Controller
 {
     public function store(Request $request)
     {
-        $userId = Auth::id(); // Get the authenticated user's ID
-        $discussionId = $request->discussion_id;
-        // $data = $request->all();
-        // Create a new comment
-        $comment = Comment::create([
-            'comment' => $request->comment,
-            'discussion_id' => $discussionId,
-            'content_id' => $request->content_id,
-            'user_id' => $userId,
-            'created_at' => Carbon::now(),
+        $data = $request->validate([
+            'discussion_id' => 'required|integer|exists:discussions,id',
+            'comment' => 'required|string|max:255',
+        ]);
+
+        $discussion = Discussion::find($data['discussion_id']);
+        $now = Carbon::now();
+
+        Comment::create([
+            'comment' => $data['comment'],
+            'discussion_id' => $discussion->id,
+            'content_id' => $discussion->content_id,
+            'user_id' => Auth::id(),
+            'created_at' => $now,
             'updated_at' => null,
         ]);
 
-        $dataActiviy = [
-            'user_id' => $userId,
-            'action' => 'Commented on ' . Discussion::find($discussionId)->title . " discussion.",
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
-        ];
-        Activity::create($dataActiviy);
-        // Fetch all comments for the discussion with their associated users
-        $comments = Comment::where('discussion_id', $request->discussion_id)
-            ->with('user') // Eager load the 'user' relationship
-            ->get();
-
-        // Return JSON response
-        return response()->json([
-            'success' => true,
-            // 'test' => $data,
-            'comments' => $comments,
-            // 'new_comment' => $comment, // Optionally send the newly created comment
+        Activity::create([
+            'user_id' => Auth::id(),
+            'action' => "Commented on {$discussion->title} discussion.",
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
+
+        return response()->json(['success' => true, 'comments' => Comment::forDialog($discussion->id)]);
     }
 
     public function destroy(Request $request, string $id)
     {
+        $comment = Comment::findOrFail($id);
+        abort_unless($comment->user_id == Auth::id() || Auth::user()->isAdmin(), 403);
 
-        // $discussionId = $request->discussion_id;
-        $comment = Comment::find($id);
-        $discussionId = $comment->discussion->id;
+        $discussion = $comment->discussion;
+        DB::table('comment_reports')->where('comment_id', $comment->id)->delete();
         $comment->delete();
-        $comments = Comment::where('discussion_id', $request->discussion_id)
-            ->with('user') // Eager load the 'user' relationship
-            ->get();
 
-
-        $userId =  $comment->user->id;
-        $dataActiviy = [
-            'user_id' => $userId,
-            'action' => 'Deleted comment with id ' . Discussion::find($discussionId)->title . " discussion.",
+        Activity::create([
+            'user_id' => Auth::id(),
+            'action' => "Deleted comment on {$discussion->title} discussion.",
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-        ];
-        Activity::create($dataActiviy);
-
-        return response()->json([
-            'success' => true,
-            'comments' => $comments,
-            'user' => $userId,
         ]);
+
+        return response()->json(['success' => true, 'comments' => Comment::forDialog($discussion->id)]);
     }
 
 
@@ -83,7 +66,7 @@ class CommentController extends Controller
 
         $commentId = $request->comment_id;
         $userId = Auth::user()->id;
-        $comment = Comment::find($commentId);
+        $comment = Comment::findOrFail($commentId);
         $data = [
             'comment' => $comment->comment,
             'report_owner' => $userId,
@@ -98,7 +81,7 @@ class CommentController extends Controller
 
         $dataActiviy = [
             'user_id' => $userId,
-            'action' => 'Reported commen ' . '"' . $comment->comment . '"',
+            'action' => 'Reported comment ' . '"' . $comment->comment . '"',
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

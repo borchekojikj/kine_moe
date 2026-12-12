@@ -1,23 +1,12 @@
 @extends('layouts.dashboard-layout')
 
-@section('title', 'Manage Regular Users')
+@section('title', 'Site settings')
 
 @section('content')
-
-
-
-<div class="container">
-    <div class="form-container">
-        @if(session('status'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('status') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-        <form action="{{ route('update-site-settings') }}" method="post">
+<form class="form-container" action="{{ route('update-site-settings') }}" method="post">
             @csrf
             <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
+                <label for="title" class="form-label">Site name</label>
                 <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title" value="{{ old('title', $data->title) }}">
                 @error('title')
                 <div class="invalid-feedback">{{ $message }}</div>
@@ -38,16 +27,6 @@
                 @enderror
             </div>
 
-            <button type="submit" class="btn btn-primary">Update</button>
+            <button type="submit" class="btn btn-primary">Save</button>
         </form>
-    </div>
-</div>
-
-
-
-
-
-
-
-
 @endsection

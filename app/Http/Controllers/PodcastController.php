@@ -173,7 +173,8 @@ class PodcastController extends Controller
         $workers = $podcast->workers;  // Assuming $movie has a 'workers' relationship
 
 
-        $filteredWorkers = [];
+        // Every job is there, also when nobody has it for this title.
+        $filteredWorkers = array_fill_keys([21, 22, 23, 24, 25, 26, 27, 33, 34, 35], []);
 
         foreach ($workers as  $worker) {
 

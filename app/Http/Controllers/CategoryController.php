@@ -43,7 +43,7 @@ class CategoryController extends Controller
         ]);
 
         // Redirect to a route named 'professions.view-professions' with a success message
-        return redirect()->route('categories.view-categories')->with('status', 'Categoriey created successfully');
+        return redirect()->route('categories.view-categories')->with('status', 'Category created successfully');
     }
     /**
      * Display the specified resource.
@@ -90,6 +90,6 @@ class CategoryController extends Controller
         }
 
         $category->delete();
-        return redirect()->route('categories.view-categories')->with('status', 'Category  deleted Successfully');
+        return redirect()->route('categories.view-categories')->with('status', 'Category deleted Successfully');
     }
 }

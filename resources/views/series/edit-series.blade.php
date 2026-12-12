@@ -1,18 +1,13 @@
 @extends('layouts.dashboard-layout')
 
-@section('title', 'Edit Series')
+@section('title', 'Edit series')
 
 @section('content')
+@if ($errors->any())
+    <div class="alert alert-info" role="alert">Some fields still need an answer: {{ implode(' ', $errors->all()) }}</div>
+@endif
 
-
-<div class="container-fluid px-4">
-    <a href="{{ route('series.view-series') }}" class="btn btn-secondary my-3">View Series</a>
-    <a href="{{ route('series.create-series') }}" class="btn btn-secondary my-3">Add new Series</a>
-    <div class="row">
-
-        <div class="col-10">
-            <div class="row">
-                <form action="{{ route('series.update-series', ['id'=> $movie->id]) }}" method="post">
+<form class="form-container" style="max-width: none" action="{{ route('series.update-series', ['id'=> $movie->id]) }}" method="post">
                     @csrf
                     <div class="row">
                         <div class="col-6">
@@ -191,12 +186,12 @@
                                     </div>
 
 
-                                    <!-- Costume Desingers -->
+                                    <!-- Costume Designers -->
                                     <div class="mb-3">
-                                        <label class="form-label">Costume Desingers</label>
+                                        <label class="form-label">Costume Designers</label>
                                         <div class="dropdown">
                                             <button class="btn btn-secondary dropdown-toggle w-75" type="button" id="dropdownDesigners" data-bs-toggle="dropdown" aria-expanded="false">
-                                                Select Desingers
+                                                Select Designers
                                             </button>
                                             <ul class="dropdown-menu" aria-labelledby="dropdownDesigners">
                                                 @foreach($costume_designers as $costume_designer)
@@ -216,17 +211,13 @@
                             </div>
                         </div>
 
-                        </di v>
+                        </div>
 
                         <div class="mb-3">
                             <label for="description">Description</label>
                             <textarea class="form-control" id="description" name="description">{{ old('description', $movie->description) }}</textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    <a href="{{ route('series.view-series') }}" class="btn btn-secondary">Cancel</a>
                 </form>
-            </div>
-        </div>
-    </div>
-</div>
-
 @endsection

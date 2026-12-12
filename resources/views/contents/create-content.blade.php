@@ -1,84 +1,27 @@
 @extends('layouts.dashboard-layout')
 
-@section('title', 'Manage Content')
+@section('title', 'Add content')
 
 @section('content')
+@php
+    // After a failed attempt, open the form that was sent.
+    $sent = null;
+    if ($errors->any()) {
+        $first = $errors->keys()[0];
+        $sent = str_starts_with($first, 'series_') ? 'series' : (str_starts_with($first, 'podcast_') ? 'podcast' : 'movie');
+    }
+@endphp
 
-@foreach(['title','release_date','content_link','photo_url','genres','writers','cast','directors','producers','cinematographers','editors','costume_designers','description'] as $field)
-@error($field)
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var test = document.getElementById('movie-fields');
-        console.log(test);
-        test.style.display = 'block';
-    });
-</script>
-@enderror
+<fieldset class="kinds" data-sent="{{ $sent }}">
+    <legend>What do you want to add?</legend>
+    <button type="button" data-kind="movie" aria-pressed="false"><strong>Movie</strong><span>One film with cast and crew</span></button>
+    <button type="button" data-kind="series" aria-pressed="false"><strong>Series</strong><span>A show with more than one episode</span></button>
+    <button type="button" data-kind="podcast" aria-pressed="false"><strong>Podcast</strong><span>Audio with hosts and producers</span></button>
+</fieldset>
 
-@endforeach
-
-
-@foreach(['series_title','series_release_date','series_content_link','series_photo_url','series_genres','series_writers','series_cast','series_directors','series_producers','series_cinematographers','series_editors','series_costume_designers','series_description'] as $field)
-@error($field)
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var test1 = document.getElementById('series-fields');
-        console.log(test1);
-        test1.style.display = 'block';
-    });
-</script>
-@enderror
-
-@endforeach
-
-@foreach(['podcast_title','podcast_photo_url','podcast_release_date','podcast_content_link','podcast_photo_url','podcast_genres','podcast_writers','podcast_cast','podcast_director','podcast_producer','podcast_cinematographer','podcast_editor','podcast_costume_designers','podcast_description'] as $field)
-@error($field)
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var test2 = document.getElementById('podcast-fields');
-        console.log(test2);
-        test2.style.display = 'block';
-    });
-</script>
-@enderror
-
-@endforeach
-
-
-
-
-
-
-<div class="container-fluid px-4">
-    <div class="row">
-        <div class="text-end">
-            <a href="{{ route('movies.view-movies') }}" class="btn btn-primary my-3">Manage Movies</a>
-            <a href="{{ route('series.view-series') }}" class="btn btn-primary my-3">Manage Series</a>
-            <a href="{{ route('podcasts.view-podcasts') }}" class="btn btn-primary my-3">Manage Podcasts</a>
-        </div>
-
-        <div class=" mb-4 w-25">
-            <div class="card">
-                <div class="card-header bg-secondary text-white h5">
-                    Insert new Content
-                </div>
-                <div class="card-body">
-                    <div class="mb-3">
-                        <label for="type" class="form-label">Select content type:</label>
-                        <select id="type" name="type" class="form-select" onchange="updateForm()">
-                            <option value="" selected disabled>Choose</option>
-                            <option value="series">Series</option>
-                            <option value="movie">Movie</option>
-                            <option value="podcast">Podcast</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Movies -->
-        <div id="movie-fields" style="display: none;">
-            <h3>Add new Movie</h3>
+<!-- Movies -->
+        <div id="movie-fields" class="sheet" style="display: none;">
+            <h3>New movie</h3>
             <form action=" {{ route('movies.store-movies') }}" method="post" enctype="multipart/form-data">
                 @csrf <!-- Corrected CSRF token -->
                 <input type="hidden" value="1" name="type">
@@ -334,13 +277,13 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="submit" class="btn btn-primary">Add movie</button>
 
             </form>
         </div>
         <!-- Series -->
-        <div id="series-fields" style="display: none;">
-            <h3>Add new Series</h3>
+        <div id="series-fields" class="sheet" style="display: none;">
+            <h3>New series</h3>
             <form action="{{ route('series.store-series') }}" method="post">
                 @csrf <!-- Corrected CSRF token -->
                 <div class="row">
@@ -577,12 +520,12 @@
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Description</label>
-                    <textarea class="form-control @error('series_description') is-invalid @enderror" placeholder="Leave a comment here" id="description" name="series_description">{{ old('series_description') }}</textarea>
+                    <textarea class="form-control @error('series_description') is-invalid @enderror" id="description" name="series_description">{{ old('series_description') }}</textarea>
                     @error('series_description')
                     <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="submit" class="btn btn-primary">Add series</button>
             </form>
         </div>
 
@@ -590,8 +533,8 @@
 
 
         <!-- Podcasts -->
-        <div id="podcast-fields" style="display: none;">
-            <h3>Add New Podcast</h3>
+        <div id="podcast-fields" class="sheet" style="display: none;">
+            <h3>New podcast</h3>
             <form action="{{ route('podcasts.store-podcasts') }}" method="post" enctype="multipart/form-data">
                 @csrf <!-- Corrected CSRF token -->
                 <div class="row">
@@ -828,20 +771,30 @@
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Description</label>
-                    <textarea class="form-control @error('podcast_description') is-invalid @enderror" placeholder="Leave a comment here" id="description" name="podcast_description">{{ old('podcast_description') }}</textarea>
+                    <textarea class="form-control @error('podcast_description') is-invalid @enderror" id="description" name="podcast_description">{{ old('podcast_description') }}</textarea>
                     @error('podcast_description')
                     <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="submit" class="btn btn-primary">Add podcast</button>
             </form>
         </div>
 
-
-
-    </div>
-</div>
-
-
-
+<script>
+    (() => {
+        const kinds = document.querySelector('.kinds');
+        const show = (kind) => {
+            kinds.querySelectorAll('button').forEach((button) => {
+                const on = button.dataset.kind === kind;
+                button.setAttribute('aria-pressed', String(on));
+                document.getElementById(`${button.dataset.kind}-fields`).style.display = on ? 'block' : 'none';
+            });
+        };
+        kinds.addEventListener('click', (event) => {
+            const button = event.target.closest('button');
+            if (button) show(button.dataset.kind);
+        });
+        if (kinds.dataset.sent) show(kinds.dataset.sent);
+    })();
+</script>
 @endsection

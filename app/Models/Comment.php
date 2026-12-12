@@ -23,4 +23,20 @@ class Comment extends Model
     {
         return $this->belongsTo(Discussion::class);
     }
+
+    /**
+     * The comments of a discussion with only what the dialog shows. Members' email
+     * addresses and other details stay on the server.
+     */
+    public static function forDialog(int $discussionId)
+    {
+        return static::where('discussion_id', $discussionId)->with('user:id,username')->oldest('id')->get()
+            ->map(fn (Comment $comment) => [
+                'id' => $comment->id,
+                'comment' => $comment->comment,
+                'author' => $comment->user->username,
+                'mine' => $comment->user_id == auth()->id(),
+                'when' => $comment->created_at?->diffForHumans(),
+            ]);
+    }
 }

@@ -8,12 +8,12 @@ use Tests\TestCase;
 class ExampleTest extends TestCase
 {
     /**
-     * A basic test example.
+     * The address without a page goes to the films.
      */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_the_front_page_leads_to_the_films(): void
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertRedirect('/home');
     }
 }

@@ -8,7 +8,7 @@
 
         <div class="step-one">
             <div class="card">
-                <div class="card-header bg-secondary text-white">STEP 1/10 - Register</div>
+                <div class="card-header">Step 1 of 10: Your login</div>
                 <div class="card-body">
 
                     <div class="row">
@@ -37,14 +37,14 @@
         @if ($currentStep == 2)
         <div class="step-two">
             <div class="card">
-                <div class="card-header bg-secondary text-white">STEP 2/10 - Choose User Type</div>
+                <div class="card-header">Step 2 of 10: Viewer or artist</div>
                 <div class="card-body">
-                    <h1>Join as a viewer or artist: </h1>
+                    
                     <div class="row">
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="artistType" id="artistTypeRegular" value="2" wire:model="role">
                             <label class="form-check-label" for="artistTypeRegular">
-                                Regular
+                                Viewer
                             </label>
                         </div>
                         <div class="form-check">
@@ -64,7 +64,7 @@
         @if ($currentStep == 3)
         <div class="step-three">
             <div class="card">
-                <div class="card-header bg-secondary text-white">STEP 3/5 - Interests</div>
+                <div class="card-header">Step 3 of 10: Interests</div>
                 <div class="card-body">
                     <div class="interests mt-2">
                         @foreach($loadedInterests as $interest)
@@ -90,9 +90,9 @@
 @if ($currentStep == 4)
 <div class="step-four">
     <div class="card">
-        <div class="card-header bg-secondary text-white">Exploring style</div>
+        <div class="card-header">Step 4 of 10: How do you want to explore?</div>
         <div class="card-body">
-            <h1>Choose how do you want to explore: </h1>
+            
             <div class="row">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="explore_style" id="explore_alone" value="regular" wire:model="explore_style">
@@ -117,9 +117,9 @@
 @if ($currentStep == 5)
 <div class="step-five">
     <div class="card border-0">
-        <div class="card-header bg-secondary text-white">STEP 5/5 - Subscription Plans</div>
+        <div class="card-header">Step 5 of 10: Subscription</div>
         <div class="card-body">
-            <h1>Choose you Sub Plan </h1>
+            
             <div class="row">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="sub_plan" id="type_1" value="1" wire:model="sub_plan">
@@ -151,7 +151,7 @@
 @if ($currentStep == 6)
 <div class="step-six">
     <div class="card">
-        <div class="card-header bg-secondary text-white">STEP 1/5 - Personal Details</div>
+        <div class="card-header">Step 6 of 10: Personal details</div>
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
@@ -182,7 +182,7 @@
                     <div class="form-group">
                         <label for="">Gender</label>
                         <select class="form-control" wire:model="gender">
-                            <option value="" selected>Choose gender</option>
+                            <option value="" selected>Choose</option>
                             <option value="male">Male</option>
                             <option value="female">Female</option>
                         </select>
@@ -212,7 +212,7 @@
 @if ($currentStep == 7)
 <div class="step-seven">
     <div class="card">
-        <div class="card-header bg-secondary text-white">STEP 3/5 - Culture</div>
+        <div class="card-header">Step 7 of 10: Culture</div>
         <div class="card-body">
 
             <div class="interests mt-2">
@@ -240,7 +240,7 @@
 @if ($currentStep == 8)
 <div class="step-eight">
     <div class="card">
-        <div class="card-header bg-secondary text-white">STEP 3/5 - Recommendation, categories</div>
+        <div class="card-header">Step 8 of 10: Genres you like</div>
         <div class="card-body">
             <div class="interests mt-2">
                 @foreach($loadedCategories as $category)
@@ -267,7 +267,7 @@
 @if ($currentStep == 9)
 <div class="step-eight">
     <div class="card">
-        <div class="card-header bg-secondary text-white">STEP 3/5 - Frameworks experience</div>
+        <div class="card-header">Step 9 of 10: Notifications</div>
         <div class="card-body">
 
 
@@ -295,9 +295,9 @@
 @if ($currentStep == 10)
 <div class="step-five">
     <div class="card border-0">
-        <div class="card-header bg-secondary text-white">STEP 5/5 - Subscription Plans</div>
+        <div class="card-header">Step 10 of 10: Privacy</div>
         <div class="card-body">
-            <h1>Choose you Sub Plan </h1>
+            
             <div class="row">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="privacy" id="public" value="1" wire:model="privacy">

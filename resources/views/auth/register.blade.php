@@ -1,18 +1,17 @@
 @extends('layouts.app')
 
+@section('title', 'Create an account')
+@section('bare', true)
+
 @section('content')
-
-
-<div class="container">
-    <div class="row" style="margin-top:50px">
-        <div class="col-md-6 offset-md-3">
-            <h1>Register</h1>
-            <hr>
-
+<main class="door">
+    @include('partials.door')
+    <div class="door__form door__form--wide">
+        <div>
+            <h1>Create an account</h1>
             @livewire('multi-step-form')
+            <p class="mt-4 mb-0"><a href="{{ route('login') }}">I already have an account</a></p>
         </div>
     </div>
-</div>
-
-
+</main>
 @endsection

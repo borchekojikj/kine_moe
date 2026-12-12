@@ -1,64 +1,9 @@
 @extends('layouts.dashboard-layout')
 
-@section('title', 'Manage Users')
+@section('title', 'All users')
 
 @section('content')
-@if(session('status'))
-<div class="alert alert-success alert-dismissible fade show" role="alert" id="messageBox">
-    {{ session('status') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-</div>
-@endif
-
-<div class="container-fluid px-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div class="text-start">
-            <input type="text" id="search" placeholder="Search" class="form-control">
-        </div>
-    </div>
-    <div class="table-responsive" style="height: 500px; overflow-y: auto;">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col">Username</th>
-                    <th scope="col">First Name</th>
-                    <th scope="col">Last Name</th>
-                    <th scope="col">Email</th>
-                    <th scope="col">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($users as $user)
-
-                <tr>
-                    <td>{{ $user->username }}</td>
-                    <td>{{ $user->first_name }}</td>
-                    <td>{{ $user->last_name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>
-                        <!-- View Button -->
-                        <button class="btn btn-secondary view-user" data-user="{{ json_encode(['id' => $user->id, 'username' => $user->username, 'first_name' => $user->first_name, 'last_name' => $user->last_name, 'email' => $user->email, 'interests' => $user->interests, 'cultures' => $user->cultures, 'sub_plan' => $user->subscription->sub_type, 'age' => $user->age, 'gender' => $user->gender, 'privacy' => $user->user_privacy->title, 'role' => $user->user_role->title, 'engagements' => $user->engagements, 'discussions' => $user->discussions]) }}">View</button>
-
-                        <!-- Edit Button -->
-                        <a class="btn btn-warning edit-user" data-id="{{ $user->id }}" data-username="{{ $user->username }}" data-first-name="{{ $user->first_name }}" data-categories="{{ json_encode($user->categories->pluck('title')->toArray()) }}" data-last-name="{{ $user->last_name }}" data-email="{{ $user->email }}" data-age="{{ $user->age }}" data-gender="{{ $user->gender }}" data-interests="{{ json_encode($user->interests->pluck('title')->toArray()) }}" data-cultures="{{ json_encode($user->cultures->pluck('title')->toArray()) }}" data-sub="{{ $user->subscription->sub_type }}" data-privacy="{{ $user->user_privacy->title }}" data-role="{{ $user->user_role->title }}" href="#">Edit</a>
-
-                        <!-- Delete Button with Confirmation -->
-                        <a class="btn btn-danger delete-user" href="{{ route('users.delete-user', ['id' => $user->id]) }}" data-confirm-message="Are you sure you want to delete {{ $user->username }}?">Delete</a>
-
-                        <!-- Activity Button -->
-                        <a class="btn btn-info view-user-activities" data-bs-toggle="modal" data-bs-target="#viewUserActivities" data-user-activities="{{ $user->activities }}" href="#">
-                            Activity
-                        </a>
-
-                        <!-- Engagement Button -->
-                        <a class="btn btn-primary" href="">Engagement</a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-</div>
+@include('partials.user-list', ['hasActivity' => true])
 
 <!-- User Info Modal -->
 <div class="modal fade" id="userInfoModal" tabindex="-1" aria-labelledby="userInfoModalLabel" aria-hidden="true">
@@ -72,27 +17,27 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="user-username" class="form-label">Username:</label>
+                            <label for="user-username" class="form-label">Username</label>
                             <span id="user-username"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-first-name" class="form-label">First Name:</label>
+                            <label for="user-first-name" class="form-label">First Name</label>
                             <span id="user-first-name"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-last-name" class="form-label">Last Name:</label>
+                            <label for="user-last-name" class="form-label">Last Name</label>
                             <span id="user-last-name"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-age" class="form-label">Age:</label>
+                            <label for="user-age" class="form-label">Age</label>
                             <span id="user-age"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-gender" class="form-label">Gender:</label>
+                            <label for="user-gender" class="form-label">Gender</label>
                             <span id="user-gender"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-email" class="form-label">Email:</label>
+                            <label for="user-email" class="form-label">Email</label>
                             <span id="user-email"></span>
                         </div>
 
@@ -103,27 +48,27 @@
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="user-interests" class="form-label">Interests:</label>
+                            <label for="user-interests" class="form-label">Interests</label>
                             <span id="user-interests"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-cultures" class="form-label">Cultures:</label>
+                            <label for="user-cultures" class="form-label">Cultures</label>
                             <span id="user-cultures"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-sub" class="form-label">Subscription:</label>
+                            <label for="user-sub" class="form-label">Subscription</label>
                             <span id="user-sub"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-privacy" class="form-label">Privacy:</label>
+                            <label for="user-privacy" class="form-label">Privacy</label>
                             <span id="user-privacy"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-role" class="form-label">Role:</label>
+                            <label for="user-role" class="form-label">Role</label>
                             <span id="user-role"></span>
                         </div>
                         <div class="mb-3">
-                            <label for="user-engagements" class="form-label">Engagements:</label>
+                            <label for="user-engagements" class="form-label">Engagements</label>
                             <span id="user-engagements"></span>
                         </div>
                     </div>
@@ -151,36 +96,36 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="edit-user-username" class="form-label">Username:</label>
+                            <label for="edit-user-username" class="form-label">Username</label>
                             <input type="text" class="form-control" id="edit-user-username">
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-first-name" class="form-label">First Name:</label>
+                            <label for="edit-user-first-name" class="form-label">First Name</label>
                             <input type="text" class="form-control" id="edit-user-first-name">
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-last-name" class="form-label">Last Name:</label>
+                            <label for="edit-user-last-name" class="form-label">Last Name</label>
                             <input type="text" class="form-control" id="edit-user-last-name">
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-age" class="form-label">Age:</label>
+                            <label for="edit-user-age" class="form-label">Age</label>
                             <input type="text" class="form-control" id="edit-user-age">
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-gender" class="form-label">Gender:</label>
+                            <label for="edit-user-gender" class="form-label">Gender</label>
                             <select class="form-select" id="edit-user-gender">
 
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-email" class="form-label">Email:</label>
+                            <label for="edit-user-email" class="form-label">Email</label>
                             <input type="email" class="form-control" id="edit-user-email">
                         </div>
                     </div>
                     <div class="col-md-6">
 
                         <div class="mb-3">
-                            <label for="edit-user-interests" class="form-label">Interests:</label>
+                            <label for="edit-user-interests" class="form-label">Interests</label>
                             <div class="dropdown">
                                 <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                     Select Interests
@@ -193,7 +138,7 @@
 
 
                         <div class="mb-3">
-                            <label for="edit-user-cultures" class="form-label">Cultures:</label>
+                            <label for="edit-user-cultures" class="form-label">Cultures</label>
                             <div class="dropdown">
                                 <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                     Select Cultures
@@ -206,7 +151,7 @@
 
 
                         <div class="mb-3">
-                            <label for="edit-user-categories" class="form-label">Recommendations:</label>
+                            <label for="edit-user-categories" class="form-label">Recommendations</label>
                             <div class="dropdown">
                                 <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                     Select Recommendations
@@ -218,21 +163,21 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="edit-user-sub" class="form-label">Subscription:</label>
+                            <label for="edit-user-sub" class="form-label">Subscription</label>
                             <select class="form-select" id="edit-user-sub">
                                 <option value="" disabled>Select gender</option>
 
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-privacy" class="form-label">Privacy:</label>
+                            <label for="edit-user-privacy" class="form-label">Privacy</label>
                             <select class="form-select" id="edit-user-privacy">
                                 <option value="" disabled>Select gender</option>
 
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="edit-user-role" class="form-label">Role:</label>
+                            <label for="edit-user-role" class="form-label">Role</label>
                             <select class="form-select" id="edit-user-role">
                                 <option value="" disabled>Select gender</option>
 

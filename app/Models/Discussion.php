@@ -32,4 +32,21 @@ class Discussion extends Model
     {
         return $this->hasMany(Engagement::class);
     }
+
+    /**
+     * What members think of it. Everyone counts once, with their latest reaction,
+     * also where older data holds several of them.
+     *
+     * @return array{likes: int, dislikes: int, mine: string|null}
+     */
+    public function reactions(?int $userId): array
+    {
+        $latest = $this->engagements->sortBy('id')->keyBy('user_id')->map(fn ($engagement) => (bool) $engagement->user_reaction);
+
+        return [
+            'likes' => $latest->filter()->count(),
+            'dislikes' => $latest->reject(fn ($liked) => $liked)->count(),
+            'mine' => $latest->has($userId) ? ($latest[$userId] ? 'like' : 'dislike') : null,
+        ];
+    }
 }

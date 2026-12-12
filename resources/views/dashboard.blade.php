@@ -3,57 +3,73 @@
 @section('title', 'Dashboard')
 
 @section('content')
+@php
+    $activities->load('user');
+    $open = $reports->count() + $comment_reports->count();
+@endphp
 
-
-
-
-<div class="container mt-5">
-    <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card p-3 custom-card">
-                <div class="card-header">
-                    <h2>Reports</h2>
-                </div>
-                <div class="card-body">
-                    <p>Reports: <span>{{ $reports->count() }}</span></p>
-                    <button type="button" class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#viewReports">View User Reports</button>
-                    <button type="button" class="btn btn-custom mt-2" data-bs-toggle="modal" data-bs-target="#viewContentReports">View Content Reports</button>
-                </div>
+<div class="stack">
+    <section class="panel panel--ink watch" aria-labelledby="open-reports">
+        <svg viewBox="0 0 520 270" role="img" aria-label="{{ $open }} open reports">
+            <g class="eye-lids">
+                <path d="M12 135Q260-88 508 135Q260 358 12 135z" fill="#24262b" stroke="#fff" stroke-width="11" stroke-linejoin="round" />
+                <circle cx="260" cy="135" r="92" fill="#d11f2b" />
+            </g>
+            <text class="eye-number" x="260" y="139" text-anchor="middle" dominant-baseline="middle">{{ $open }}</text>
+        </svg>
+        <div class="stack" style="gap: 18px">
+            <h2 id="open-reports" class="m-0">{{ $open === 1 ? 'Report' : 'Reports' }} to look at</h2>
+            <p class="m-0">{{ $reports->count() }} about members, {{ $comment_reports->count() }} about comments.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#viewReports">Review members</button>
+                <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#viewContentReports">Review comments</button>
             </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card p-3 custom-card">
-                <div class="card-header">
-                    <h2>Suspend User</h2>
-                </div>
-                <div class="card-body">
-                    <p>Suspended Users: <span>{{ $suspended_users->count() }}</span></p>
-                    <button type="button" class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#viewSuspendedUsers">View List</button>
-                </div>
+    </section>
+
+    <section class="panel" aria-labelledby="week">
+        <h2 id="week">Numbers</h2>
+        <dl class="facts">
+            <div><dt>New discussions this week</dt><dd>{{ $discussionsLastWeek->count() }}</dd></div>
+            <div><dt>Reactions this week</dt><dd>{{ $engagementsLastWeek->count() }}</dd></div>
+            <div><dt>Movies</dt><dd>{{ $movieCount }}</dd></div>
+            <div><dt>Members</dt><dd>{{ $users->count() }}</dd></div>
+        </dl>
+    </section>
+
+    <div class="grid">
+        <section class="panel" aria-labelledby="latest">
+            <h2 id="latest">Latest activity</h2>
+            <ul class="rows">
+                @forelse ($activities->take(5) as $activity)
+                    <li>
+                        <span class="face face--light" aria-hidden="true">{{ mb_strtoupper(mb_substr($activity->user->username, 0, 1)) }}</span>
+                        <div>{{ $activity->action }}<small>{{ $activity->user->username }}, {{ $activity->created_at->diffForHumans() }}</small></div>
+                    </li>
+                @empty
+                    <li>Nothing has happened yet.</li>
+                @endforelse
+            </ul>
+            <button type="button" class="btn btn-secondary mt-3" data-bs-toggle="modal" data-bs-target="#viewActivities">See all activity</button>
+        </section>
+
+        <section class="panel" aria-labelledby="suspended">
+            <h2 id="suspended">Suspended members</h2>
+            <ul class="rows">
+                @forelse ($suspended_users->take(5) as $user)
+                    <li>
+                        <span class="face face--light" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->first_name, 0, 1)) }}</span>
+                        <div>{{ $user->first_name }} {{ $user->last_name }}<small>{{ $user->username }}</small></div>
+                    </li>
+                @empty
+                    <li>Nobody is suspended.</li>
+                @endforelse
+            </ul>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#viewSuspendedUsers">See all {{ $suspended_users->count() }}</button>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#awardPoints">Award points</button>
             </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card p-3 custom-card">
-                <div class="card-header">
-                    <h2>Activity Log</h2>
-                </div>
-                <div class="card-body">
-                    <p>New discussions: <span>{{ $discussionsLastWeek->count() }}</span></p>
-                    <p>Engagements: <span>{{ $engagementsLastWeek->count() }}</span></p>
-                    <button type="button" class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#viewActivities">View Activity Log</button>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-3">
-            <div class="card p-3 custom-card">
-                <div class="card-header">
-                    <h2>User Points</h2>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#awardPoints">Award Points</button>
-                </div>
-            </div>
-        </div>
+        </section>
     </div>
 </div>
 
@@ -62,7 +78,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="viewReportsLabel">Reports</h5>
+                <h5 class="modal-title" id="viewReportsLabel">Reported members</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -85,8 +101,7 @@
                                 <td>{{ $report->report_owner }}</td>
                                 <td>{{ $report->user->username }}</td>
                                 <td>
-                                    <a class="btn btn-danger w-100 mb-2">Delete Report</a>
-                                    <a href="{{ route('/suspend-user', ['id' => $report->reported_user, 'report_id' => $report->id]) }}" class="btn btn-warning w-100">Suspend User</a>
+                                    <a href="{{ route('/suspend-user', ['id' => $report->reported_user, 'report_id' => $report->id]) }}" class="btn btn-secondary">Suspend</a>
                                 </td>
                             </tr>
                             @endforeach
@@ -106,7 +121,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="viewContentReportsLabel">Content Reports</h5>
+                <h5 class="modal-title" id="viewContentReportsLabel">Reported comments</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -129,8 +144,8 @@
                                 <td>{{ $report->report_owner }}</td>
                                 <td>{{ $report->comment_owner }}</td>
                                 <td>
-                                    <a class="btn btn-danger w-100 mb-2" id="delete-comment-button" data-comment-id="{{$report->comment_id}}">Delete Comment</a>
-                                    <a href="{{ route('/suspend-user', ['id' => $report->comment_owner, 'report_id' => $report->id]) }}" class="btn btn-warning w-100">Suspend User</a>
+                                    <a class="btn btn-danger" id="delete-comment-button" data-comment-id="{{$report->comment_id}}">Delete Comment</a>
+                                    <a href="{{ route('/suspend-user', ['id' => $report->comment_owner, 'report_id' => $report->id]) }}" class="btn btn-secondary">Suspend</a>
                                 </td>
                             </tr>
                             @endforeach
@@ -150,7 +165,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="viewSuspendedUsersLabel">Suspended Users</h5>
+                <h5 class="modal-title" id="viewSuspendedUsersLabel">Suspended members</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -171,7 +186,7 @@
                                 <td>{{ $user->first_name }}</td>
                                 <td>{{ $user->last_name }}</td>
                                 <td>
-                                    <a href="{{ route('/remove-suspension', ['id' => $user->id]) }}" class="btn btn-info">Remove Suspension</a>
+                                    <a href="{{ route('/remove-suspension', ['id' => $user->id]) }}" class="btn btn-secondary">Lift suspension</a>
                                 </td>
                             </tr>
                             @endforeach
@@ -191,7 +206,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="viewActivitiesLabel">Activity Log</h5>
+                <h5 class="modal-title" id="viewActivitiesLabel">Activity</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -230,7 +245,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="awardPointsLabel">Award Points</h5>
+                <h5 class="modal-title" id="awardPointsLabel">Award points</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -239,9 +254,9 @@
                     <div class="row">
                         <div class="col-6">
                             <div class="mb-3">
-                                <label for="select-user" class="form-label">Select User</label>
+                                <label for="select-user" class="form-label">Member</label>
                                 <select class="form-select" id="select-user" name="user_id">
-                                    <option value="" selected disabled>Open this select menu</option>
+                                    <option value="" selected disabled>Choose</option>
                                     @foreach($users as $user)
                                     <option value="{{ $user->id }}">{{ $user->first_name . " " . $user->last_name }}</option>
                                     @endforeach
@@ -250,9 +265,9 @@
                         </div>
                         <div class="col-6">
                             <div class="mb-3">
-                                <label for="points" class="form-label">Select Points</label>
+                                <label for="points" class="form-label">Points</label>
                                 <select class="form-select" id="points" name="points">
-                                    <option value="" selected disabled>Open this select menu</option>
+                                    <option value="" selected disabled>Choose</option>
                                     <option value="10">10 Points</option>
                                     <option value="25">25 Points</option>
                                     <option value="50">50 Points</option>
@@ -262,7 +277,7 @@
                             </div>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="submit" class="btn btn-primary">Award points</button>
                 </form>
             </div>
             <div class="modal-footer">

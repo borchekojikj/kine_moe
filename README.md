@@ -1,129 +1,91 @@
-# BrainsterProject_BorcheKojikj_FS14
-<a name="readme-top"></a>
+# Kine Moe
 
-<div align="center">
-  <a href="#">
-    <!-- <img src="{{ asset('images/logo.png') }}" alt="Logo" width="80" height="80"> -->
-  </a>
-  <h3 align="center">Kine Moe (Project 3) - Borche Kojikj FS14</h3>
-</div>
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#built-with">Built With</a>
-    </li>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-    </li>
-    <li>
-      <a href="#installation">Installation</a>
-    </li>
-    <li>
-      <a href="#usage">Usage</a>
-    </li>
-    <li>
-      <a href="#contact">Contact</a>
-    </li>
-  </ol>
-</details>
-<h3 id="built-with">Built With:</h3>
-<ul>
-  <!-- https://shields.io/badges for creating readme file badges -->
-  <li><img alt="HTML" src="https://img.shields.io/badge/-HTML5-e34c26?logo=html5&logoColor=white"/></li>
-  <li><img alt="CSS" src="https://img.shields.io/badge/-CSS3-264de4?logo=css3&logoColor=white"/></li>
-  <li><img alt="Bootstrap" src="https://img.shields.io/badge/-Bootstrap-CD6799?logo=bootstrap&logoColor=white"/></li>
-  <li><img alt="JavaScript" src="https://img.shields.io/badge/-JavaScript-EFD81D?logo=javascript&logoColor=white"/></li>
-  <li><img alt="PHP" src="https://img.shields.io/badge/-PHP-777BB4?logo=php&logoColor=white"/></li>
-  <li><img alt="Laravel" src="https://img.shields.io/badge/-Laravel-FF2D20?logo=laravel&logoColor=white"/></li>
-  <li><img alt="jQuery" src="https://img.shields.io/badge/-jQuery-0769AD?logo=jquery&logoColor=white"/></li>
-</ul>
-<h3 id="about-the-project">About The Project:</h3>
-<p>
-  KineMoe is a streaming service focused on Macedonian and Balkan cinematic works, featuring IMDb-like functionalities and social media aspects to promote regional culture and collaboration among artists and film enthusiasts.
-</p>
-<p>
-  This repository contains the Admin Panel for managing the KineMoe platform, developed using Laravel with Eloquent ORM, JavaScript, jQuery, and HTML5.
-</p>
-<div>
-</div>
-<br>
-<h3>Key Features:</h3>
-<h5>User Management</h5>
-<ol>
-  <li><b>View User Profiles:</b> Admins can view detailed user profiles, engagement metrics, and activity logs.</li>
-  <li><b>Edit User Profiles:</b> Admins can update user information.</li>
-  <li><b>Delete User Profiles:</b> Admins can delete user profiles with a confirmation step.</li>
-  <li><b>Suspend/Unsuspend Users:</b> Admins can manage account status to handle misuse or violations.</li>
-  <li><b>Assign Roles:</b> Admins can assign and manage user roles (Viewer, Artist, Moderator).</li>
-  <li><b>Manage Permissions:</b> Admins can adjust permissions for each role.</li>
-  <li><b>Track Engagement Metrics:</b> Admins can monitor user activities such as comments, discussions, and watch history.</li>
-  <li><b>Award Points and Badges:</b> Admins can reward users for contributions or achievements.</li>
-</ol>
-<h5>Content Management</h5>
-<ol>
-  <li><b>Add New Content:</b> Admins can add movies, series, and podcasts, including detailed metadata.</li>
-  <li><b>Edit Existing Content:</b> Admins can update content information.</li>
-  <li><b>Delete Content:</b> Admins can remove content with a confirmation step.</li>
-  <li><b>Content Categorization:</b> Admins can organize content by genres and categories.</li>
-  <li><b>Schedule Releases:</b> Admins can set release dates and times for new content.</li>
-  <li><b>Manage Upcoming Releases:</b> Admins can view and adjust the content release schedule.</li>
-</ol>
-<h5>Artist Management</h5>
-<ol>
-  <li><b>View Artist Profiles:</b> Admins can access detailed profiles of registered artists.</li>
-  <li><b>Edit Artist Profiles:</b> Admins can update artist information.</li>
-  <li><b>Verify Artists:</b> Admins can verify artist accounts and provide a verification badge.</li>
-  <li><b>Track Artist Contributions:</b> Admins can manage artist content submissions and collaborations.</li>
-</ol>
-<h5>Community and Engagement</h5>
-<ol>
-  <li><b>Moderate Posts:</b> Admins can review, approve, edit, or delete community posts.</li>
-  <li><b>Highlight Posts:</b> Admins can pin important posts for increased visibility.</li>
-  <li><b>Moderate Comments:</b> Admins can manage comments on posts and content.</li>
-  <li><b>Delete Inappropriate Comments:</b> Admins can remove comments that violate guidelines.</li>
-  <li><b>Manage User Reports:</b> Admins can handle reports of inappropriate content or behavior.</li>
-  <li><b>Take Action on Reports:</b> Admins can warn, suspend, or ban users and remove content based on reports.</li>
-</ol>
-<h5>System Settings</h5>
-<ol>
-  <li><b>General Settings:</b> Admins can configure platform settings including site name, logo, contact info, and terms of service.</li>
-</ol>
-<h3 id="installation">Installation</h3>
-<ol>
+A home for film from Macedonia and the Balkans. Members look up films, series and podcasts, rate them and talk about them. Admins run the catalog and the community from their own panel.
 
+![The login page: the eye from the logo looks into an empty cinema](docs/screenshots/login.jpg)
 
-  <li>From https://github.com/JulienRAVIA/FakerCinemaProviders
-    <pre>
-    <code>Run: composer require xylis/faker-cinema-providers</code>
-    </pre>
-  </li>
-  <li>From https://github.com/laravel/ui
-    <pre>
-    <code>Run: 
-      composer require laravel/ui </br>
-   </code>
-    <code>Run: 
-      php artisan ui bootstrap --auth </br>
-   </code>
-    </pre>
-  </li>
+Built with **Laravel 10**, **Livewire 3**, **Bootstrap 5** (compiled from Sass), plain JavaScript and **Vite**.
 
-  <li>Start the development server:
-    <pre>
-    <code>php artisan serve</code>
-    <code>npm run dev</code>
-    </pre>
-  </li>
-</ol>
-<h3 id="usage">Usage</h3>
-<p>Access the admin panel at <code>http://localhost:8000/login</code> and log in with your admin credentials.</p>
-<h3 id="contact">Contact</h3>
-<ul>
-    <li><a href="https://www.linkedin.com/in/borce-kojikj-349225208/">LinkedIn profile</a></li>
-    <!-- <li><a href="https://github.com/yourusername">GitHub profile</a></li> -->
-</ul>
-<div align="right">
-  <a href="#readme-top">back to top &#8593;</a>
-</div>
+## What it does
+
+**For members**
+
+- A page for every title with its description, genres, cast and crew, and similar titles
+- Ratings from one to five stars, which can be changed or taken back
+- Discussions about a title, with comments, likes and dislikes that update without reloading the page
+- A community page with the best rated and most discussed titles, artists and the latest comments
+- Registration in ten short steps, as a viewer or as an artist
+
+**For admins**
+
+- A dashboard that starts with what needs attention: open reports, then numbers and recent activity
+- Charts for the catalog and for likes and dislikes of the last seven days
+- Movies, series and podcasts with their genres, release dates, cast and crew
+- Members: edit, suspend, award points and badges, handle reports
+- The lists behind the forms: genres, professions, cultures and interests
+
+| A title | The community |
+| --- | --- |
+| ![Inception with its rating, a discussion and the cast](docs/screenshots/title.jpg) | ![Best rated titles, most discussed titles and latest comments](docs/screenshots/community.jpg) |
+| **The dashboard** | **Analytics** |
+| ![The admin dashboard with the number of open reports](docs/screenshots/dashboard.jpg) | ![Charts for the catalog and for likes and dislikes](docs/screenshots/analytics.jpg) |
+
+## Try it
+
+You need PHP 8.2 or 8.3, Composer and Node. There is no database server to install, because it uses SQLite by default.
+
+```bash
+git clone https://github.com/borchekojikj/kine_moe.git
+cd kine_moe
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan serve
+```
+
+Open http://localhost:8000. The last step but one fills the site with 21 titles and a few invented members. These accounts exist only in your copy:
+
+| Who | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@kinemoe.test` | `password` |
+| Member | `jana.popcorn@demo.example` | `password` |
+
+`php artisan kine:remove-demo` removes the invented members and everything they wrote.
+
+## Good places to look in the code
+
+- [`app/Models/Discussion.php`](app/Models/Discussion.php) and [`DiscussionController.php`](app/Http/Controllers/DiscussionController.php): one reaction per member. Choosing the same one again takes it back, the other one replaces it. It also works without JavaScript.
+- [`app/Support/Community.php`](app/Support/Community.php): the community page. It only names members who chose a public profile and are not suspended.
+- [`resources/js/cinema.js`](resources/js/cinema.js): reactions, comments and tabs without a framework. Text from members is never inserted as HTML.
+- [`app/Livewire/MultiStepForm.php`](app/Livewire/MultiStepForm.php): the registration and its ten steps.
+- [`tests/Feature`](tests/Feature): ratings, reactions, comments and privacy, and a test that seeds an empty database and opens 25 pages.
+
+```bash
+php artisan test
+```
+
+The tests use a database in memory and leave yours alone.
+
+## The design
+
+The logo is an eye with a play button for a pupil, so the eye does the talking. On the login page it looks into a cinema. On the dashboard its pupil holds the number of open reports. Everything else stays black, white and grey, and red is kept for the brand and for deleting things.
+
+The typeface is Sofia Sans. Its narrow cut looks like the credits on a film poster, and it has the letters Macedonian needs, such as Ѓ, Ќ and Ѕ. A title without a poster gets one made from its name.
+
+## What is missing
+
+This is a portfolio project, not a live service.
+
+- **The admin pages do not check for the admin role yet.** Run it on your own computer only, and do not put it online before that is done.
+- "Watch" opens a link. There is no video player.
+- A photo chosen while adding a movie or podcast is not stored yet.
+
+## Credits
+
+- Typeface: [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) by Lettersoup, SIL Open Font License ([`OFL.txt`](resources/fonts/OFL.txt))
+- Cinema photo: [Felix Mooneeram](https://commons.wikimedia.org/wiki/File:Disused_Cinema_(Unsplash).jpg), public domain (CC0)
+
+Made by Borche Kojikj. [LinkedIn](https://www.linkedin.com/in/borce-kojikj-349225208/)

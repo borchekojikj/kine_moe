@@ -70,4 +70,22 @@ class Content extends Model
     {
         return $this->belongsTo(ContentType::class, 'content_type');
     }
+
+    public function discussions()
+    {
+        return $this->hasMany(Discussion::class);
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class);
+    }
+
+    /**
+     * Adds ratings_avg_stars and ratings_count to the results.
+     */
+    public function scopeWithRating($query)
+    {
+        return $query->withAvg('ratings', 'stars')->withCount('ratings');
+    }
 }
